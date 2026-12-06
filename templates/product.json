@@ -52,7 +52,7 @@
         "inventory": {
           "type": "inventory",
           "settings": {
-            "inventory_threshold": 10,
+            "inventory_threshold": 3,
             "show_inventory_quantity": false
           }
         }
