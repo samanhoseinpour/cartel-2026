@@ -197,6 +197,10 @@
     endif
   -%}
 
+  {%- assign cl_restock = '' -%}{%- for t in product.tags -%}{%- if t contains 'Expected restock' -%}{%- assign cl_restock = t -%}{%- endif -%}{%- endfor -%}
+  {%- if cl_restock != blank and cl_variant.available == false -%}
+    <span class="stockdot out"></span>Sold out &middot; {{ cl_restock }} <a href="#cl-notify" class="cl-notify-link">Notify me when available</a>
+  {%- else -%}
   {%- unless cl_preorder -%}
     {%- if cl_variant.available and cl_low_stock -%}
       {%- comment -%}
@@ -211,7 +215,9 @@
       <span class="stockdot out"></span>Out of stock, currently unavailable
     {%- endif -%}
   {%- endunless -%}
+  {%- endif -%}
 </p>
+{%- assign cl_restock_tag = '' -%}{%- for t in product.tags -%}{%- if t contains 'Expected restock' -%}{%- assign cl_restock_tag = t -%}{%- endif -%}{%- endfor -%}{%- if cl_restock_tag != blank -%}<div id="cl-notify" class="cl-notify">{%- form 'contact', id: 'ClNotifyForm', class: 'cl-notify__form' -%}{%- if form.posted_successfully? -%}<p class="cl-notify__ok">Thanks! We'll email you as soon as it's back in stock.</p>{%- else -%}<p class="cl-notify__title">Get an email when it's back in stock</p><input type="hidden" name="contact[subject]" value="Restock request: {{ product.title | escape }}"><input type="hidden" class="cl-notify__body" name="contact[body]" value="Please notify me when {{ product.title | escape }} is back in stock."><div class="cl-notify__row"><input type="email" name="contact[email]" required placeholder="Your email" autocomplete="email" aria-label="Email" class="cl-notify__input"><button type="submit" class="button cl-notify__btn">Notify me</button></div>{%- if form.errors -%}<p class="cl-notify__err">{{ form.errors | default_errors }}</p>{%- endif -%}{%- endif -%}{%- endform -%}</div><style>.cl-notify{display:none;margin:10px 0 4px}.cl-notify:target,.cl-notify:has(.cl-notify__ok),.cl-notify:has(.cl-notify__err){display:block}.cl-notify__title{margin:0 0 8px;font-size:1.3rem}.cl-notify__row{display:flex;gap:8px}.cl-notify__input{flex:1;min-width:0;padding:10px 14px;border:1px solid rgba(0,0,0,.25);border-radius:999px;font:inherit}.cl-notify__btn{min-height:42px;border-radius:999px}.cl-notify__ok{margin:0}.cl-notify-link{text-decoration:underline;margin-left:4px}</style><script>document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='ClNotifyForm')return;var b=e.target.querySelector('.cl-notify__body');var v=document.querySelector('variant-selects input:checked, variant-selects select');if(b&&v&&b.value.indexOf('Option:')===-1){b.value+=' Option: '+v.value;}});</script>{%- endif -%}
                 {%- when 'description' -%}
                   {%- if product.description != blank -%}
                     <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
