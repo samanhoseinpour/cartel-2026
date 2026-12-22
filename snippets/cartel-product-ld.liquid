@@ -1,5 +1,5 @@
 {%- comment -%}
-  Product JSON-LD for main-product and featured-product: Shopify's `structured_data`, with two changes.
+  Product JSON-LD for main-product and featured-product: Shopify's `structured_data`, with four changes.
   - Gated products emit none. structured_data serialises offers.price, which would publish the
     price the page hides behind "Log in to see price". The accepted cost is no price/availability
     rich results on those PDPs (decision D2). The caller passes its own `cartel_gated`, so the
@@ -9,6 +9,9 @@
     shortcut: string surgery on Shopify's compact output, where "description" is the key right
     before "hasVariant". If Shopify changes that shape, a guard fails and the output stays
     Shopify's own; re-run tools/check_jsonld.py on a crawl after Shopify changes the filter.
+  - Every Offer points at the store's return policy (sections/header.liquid) by @id. GSC kept warning
+    "Missing field hasMerchantReturnPolicy" for a month with the policy on the store node alone.
+  - &amp; is decoded: structured_data strips the description's HTML but leaves that entity.
 
   Usage: {% render 'cartel-product-ld', product: product, gated: cartel_gated %}
 {%- endcomment -%}
@@ -22,6 +25,8 @@
       {%- assign cl_ld = cl_ld | replace: '"@type":"Product","', cl_with -%}
     {%- endunless -%}
   {%- endif -%}
+  {%- capture cl_offer -%}"@type":"Offer","hasMerchantReturnPolicy":{"@id":{{ shop.url | append: '/#return-policy' | json }} },{%- endcapture -%}
+  {%- assign cl_ld = cl_ld | replace: '"@type":"Offer",', cl_offer | replace: '\u0026amp;', '\u0026' -%}
   <script type="application/ld+json">
     {{ cl_ld }}
   </script>
