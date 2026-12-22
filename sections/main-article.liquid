@@ -329,7 +329,8 @@
 </div>
 
 <script type="application/ld+json">
-  {{ article | structured_data }}
+  {%- comment -%} The filter leaves &amp; encoded in articleBody; same fix as cartel-product-ld. {%- endcomment -%}
+  {{ article | structured_data | replace: '\u0026amp;', '\u0026' }}
 </script>
 
 {% schema %}

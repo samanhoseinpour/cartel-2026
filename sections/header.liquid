@@ -463,7 +463,8 @@
   2026-11-19: OnlineStore is the subtype Google asks ecommerce sites to use. email/telephone
   repeat the footer contact block (sections/footer-group.json). The return policy restates
   /policies/refund-policy (14 days, unopened, customer pays return shipping): change both
-  together. No itemDefectReturnFees: damage claims have a 48 h window, not 14 days.
+  together. Every product Offer points at its @id (snippets/cartel-product-ld.liquid).
+  No itemDefectReturnFees: damage claims have a 48 h window, not 14 days.
   alternateName/legalName quote /policies/contact-information ("Cartel Lash Supply is a trade
   name of Mizu Supply Inc."). No address until the client decides D5 (only a PMB is public).
   description restates the homepage meta description and the shipping policy ("across Canada
@@ -489,6 +490,7 @@
     "telephone": "+1-778-251-5550",
     "hasMerchantReturnPolicy": {
       "@type": "MerchantReturnPolicy",
+      "@id": {{ shop.url | append: '/#return-policy' | json }},
       "applicableCountry": ["CA", "US"],
       "returnPolicyCountry": "CA",
       "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
